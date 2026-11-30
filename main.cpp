@@ -1,6 +1,8 @@
 #include "snakeGame.h"
 #include "utils.h"
 #include <string>
+#include <thread>
+
 using namespace snakeGame;
 
 // Main function / game looping function
@@ -25,9 +27,12 @@ int main()
 		game.Input();			//user input
 		game.Logic();			//Game logic
 
-		// creating a delay for according to the chosen
-	   // difficulty
-		Sleep(dfc);
+		// creating a delay for according to the chosen difficulty
+		//using the chrono library instead of the windows sleep
+		std::this_thread::sleep_for(std::chrono::milliseconds(dfc));
+		
+		//windows sleep
+		//Sleep(dfc);
 	}
 	utils::SetCursorVisibility(true);
 	return 0;

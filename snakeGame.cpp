@@ -18,6 +18,7 @@ Game::Game()
 void Game::Setup()
 {
 	gameOver = false;
+	paused = false;
 	dir = snakeDirection::STOP;
 	snakeTailLen = 0;
 	//To start the game at  the center of the screen
@@ -51,7 +52,7 @@ void Game::Draw(std::string playerName)
 			// Creating the snake's food with '#'
 			else if(i==fruitY && j==fruitX)
 				cout << "#";
-			// Creating snake's head with 'O'
+			// Creating snake's food with 'o'
 			else {
 				bool prTail = false;
 				for (int k = 0; k < snakeTailLen; k++) {
@@ -73,14 +74,17 @@ void Game::Draw(std::string playerName)
 		std::cout << "-";
 	cout << endl;
 
-	// Display player's score
+	// Display player's score and game status
 	cout << playerName << " Score: " << score << endl;
+	if (paused)
+		cout << "PAUSED - press P to resume" << endl;
+	else
+		cout << "Press P to pause" << endl;
 }
 
-void Game::setGameOver(bool over=false)
-{
+void Game::setGameOver(bool over=false){
 	this->gameOver = over;
-}
+}	
 
 bool Game::IsGameOver() const
 {
@@ -93,19 +97,28 @@ void Game::Input() {
 	if (_kbhit())
 	{
 		switch (_getch()) {
+		case 'p':
+		case 'P':
+			paused = !paused;
+			break;
 		case 'a':
-			dir = snakeDirection::LEFT;
+		case 'A':
+			if (!paused) dir = snakeDirection::LEFT;
 			break;
 		case 'd':
-			dir = snakeDirection::RIGHT;
+		case 'D':
+			if (!paused) dir = snakeDirection::RIGHT;
 			break;
 		case 'w':
-			dir = snakeDirection::UP;
+		case 'W':
+			if (!paused) dir = snakeDirection::UP;
 			break;
 		case 's':
-			dir = snakeDirection::DOWN;
+		case 'S':
+			if (!paused) dir = snakeDirection::DOWN;
 			break;
 		case 'x':
+		case 'X':
 			gameOver = true;
 			break;
 		default:
@@ -117,6 +130,11 @@ void Game::Input() {
 //Updating the Game State after each move
 void Game::Logic()
 {
+	if (paused)
+	{
+		return;
+	}
+
 	int prevX = tailX[0];
 	int prevY = tailY[0];
 	int prev2X, prev2Y;
@@ -148,10 +166,29 @@ void Game::Logic()
 		break;
 	}
 	// Checks for snake's collision with the wall (|)
-	if (xPosition == 0 || xPosition >= WIDTH - 1 || yPosition == 0 || yPosition == HEIGHT - 1){
+	/*
+	if (xPosition == 0 || xPosition >= WIDTH || yPosition == 0 || yPosition == HEIGHT) {
 		cout << "\nGame Over! Your score is: " << score << endl;
 		gameOver = true;
 	}
+	*/
+
+	//Wall wrapping logic instead of game over
+	// 
+	// Horizontal wrapping
+	if (xPosition < 0)
+		xPosition = WIDTH - 1;
+	else if (xPosition > WIDTH)
+		xPosition = 0;
+
+	// Vertical wrapping
+	if (yPosition < 0)
+		yPosition = HEIGHT -1;
+	else if (yPosition > HEIGHT)
+		yPosition = 0;
+
+
+
 	// Checks for collision with the tail (o)
 	for (int i = 0; i < snakeTailLen; i++) {
 		if (tailX[i] == xPosition && tailY[i] == yPosition)
@@ -160,9 +197,14 @@ void Game::Logic()
 	// Checks for snake's collision with the food (#)
 	if (xPosition == fruitX && yPosition == fruitY){
 		score += 10;
+		if (snakeTailLen < 100)
+			snakeTailLen++;
+		
 		fruitX = utils::randomGenerator(0, WIDTH - 1);
 		fruitY = utils::randomGenerator(0, HEIGHT - 1);
 	}
+
+
 }
 
 int Game::setDifficuty() {
@@ -173,17 +215,17 @@ int Game::setDifficuty() {
 		"to medium\nChoose difficulty level: ";
 	cin >> choice;
 	switch (choice) {
-	case '1':
-		dfc = 50;
+	case 1:
+		dfc = 300;
 		break;
-	case '2':
-		dfc = 100;
-		break;
-	case '3':
+	case 2:
 		dfc = 150;
 		break;
+	case 3:
+		dfc = 75;
+		break;
 	default:
-		dfc = 100;
+		dfc = 250;
 	}
 	return dfc;
 }
