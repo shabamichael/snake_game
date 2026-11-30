@@ -43,8 +43,6 @@ namespace utils {
         cursorInfo.bVisible = visible;
         SetConsoleCursorInfo(console, &cursorInfo);
     }
-
-
     //Splash screen
     inline void Loading()
     {

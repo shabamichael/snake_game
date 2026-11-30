@@ -6,7 +6,6 @@
 #include <string>
 
 using namespace std;
-
 using namespace snakeGame;
 
 Game::Game()
@@ -78,7 +77,6 @@ void Game::Draw(std::string playerName)
 			
 		}
 		cout << endl;
-
 	}
 	// Creating bottom walls with '-'
 	utils::SetColor(FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY);
