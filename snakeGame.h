@@ -7,8 +7,8 @@ namespace snakeGame
 {
 	
 	// height and width of the boundary
-	static constexpr int WIDTH = 100;
-	static constexpr int HEIGHT = 20;
+	static constexpr int WIDTH = 110;
+	static constexpr int HEIGHT = 25;
 
 	// for storing snake's moving snakesDirection
 	enum class snakeDirection{STOP = 0, LEFT, RIGHT, UP, DOWN };
@@ -51,7 +51,8 @@ namespace snakeGame
 		int snakeTailLen;
 
 		// boolean variable for checking game is over or not
-		bool gameOver ;
+		bool gameOver;
+		bool paused;
 
 		// snakesDirection variable
 		snakeDirection dir;
