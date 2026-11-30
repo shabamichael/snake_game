@@ -56,4 +56,10 @@ namespace utils {
         Sleep(10);
     }
 
+    // use the windows console api to set the color of game
+    inline void SetColor(WORD color)
+    {
+        SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
+    }
+
 } // namespace utils
