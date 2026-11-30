@@ -37,7 +37,5 @@ int main()
 	utils::SetCursorVisibility(true);
 	return 0;
 
-	
-
 }
 

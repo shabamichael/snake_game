@@ -43,8 +43,6 @@ namespace utils {
         cursorInfo.bVisible = visible;
         SetConsoleCursorInfo(console, &cursorInfo);
     }
-
-
     //Splash screen
     inline void Loading()
     {
@@ -54,6 +52,11 @@ namespace utils {
             Sleep(200);
         }
         Sleep(10);
+    }
+    // use the windows console api to set the game color of
+    inline void SetColor(WORD color)
+    {
+        SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
     }
 
 } // namespace utils

@@ -6,7 +6,6 @@
 #include <string>
 
 using namespace std;
-
 using namespace snakeGame;
 
 Game::Game()
@@ -35,29 +34,40 @@ void Game::Setup()
 void Game::Draw(std::string playerName)
 {
 	utils::ClearScreen(); //clear the console
-	
-	// Creating top walls with '-'
+
+	// Draw the board border in cyan.
+	utils::SetColor(FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY);
 	for(int i=0; i< WIDTH+2 ; i++)
 		std::cout << "-";
+	utils::SetColor(FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
 	cout<<endl;
 
 	for(int i=0; i<HEIGHT; i++){
 		for (int j = 0; j <= WIDTH ; j++){
 			// Creating side walls with '|'
-			if (j == 0 || j==WIDTH )
+			if (j == 0 || j==WIDTH ) {
+				utils::SetColor(FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY);
 				cout << "|";
-			// Creating snake's head with 'O'
-			if (i == yPosition && j == xPosition)
+				utils::SetColor(FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
+			}
+
+			if (i == yPosition && j == xPosition) {
+				utils::SetColor(FOREGROUND_GREEN | FOREGROUND_INTENSITY);
 				cout << "O";
-			// Creating the snake's food with '#'
-			else if(i==fruitY && j==fruitX)
+				utils::SetColor(FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
+			}
+			else if (i == fruitY && j == fruitX) {
+				utils::SetColor(FOREGROUND_RED | FOREGROUND_INTENSITY);
 				cout << "#";
-			// Creating snake's food with 'o'
+				utils::SetColor(FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
+			}
 			else {
 				bool prTail = false;
 				for (int k = 0; k < snakeTailLen; k++) {
 					if (tailX[k] == j && tailY[k] == i) {
-						std::cout << "o";
+						utils::SetColor(FOREGROUND_GREEN);
+						cout << "o";
+						utils::SetColor(FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
 						prTail = true;
 					}
 				}
@@ -67,19 +77,22 @@ void Game::Draw(std::string playerName)
 			
 		}
 		cout << endl;
-
 	}
 	// Creating bottom walls with '-'
+	utils::SetColor(FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY);
 	for (int i = 0; i < WIDTH+2; i++)
 		std::cout << "-";
+	utils::SetColor(FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
 	cout << endl;
 
 	// Display player's score and game status
+	utils::SetColor(FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY);
 	cout << playerName << " Score: " << score << endl;
 	if (paused)
 		cout << "PAUSED - press P to resume" << endl;
 	else
 		cout << "Press P to pause" << endl;
+	utils::SetColor(FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
 }
 
 void Game::setGameOver(bool over=false){
