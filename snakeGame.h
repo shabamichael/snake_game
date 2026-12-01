@@ -2,6 +2,7 @@
 #ifndef SNAKEGAME_H
 #define SNAKEGAME_H
 #include <string>
+#include "highScore.h"
 
 namespace snakeGame
 {
@@ -57,6 +58,8 @@ namespace snakeGame
 		// snakesDirection variable
 		snakeDirection dir;
 
+		//To add Highest - Score Tracking 
+		HighScore highScore;
 	};
 }
 

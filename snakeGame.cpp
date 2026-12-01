@@ -8,8 +8,13 @@
 using namespace std;
 using namespace snakeGame;
 
-Game::Game()
+ const std::string HIGHSCORE_FILE = "highscore.txt";  // File to store the high score 
+
+ Game::Game() :
+	 score(0), // Initialize score to 0
+	 highScore(HIGHSCORE_FILE)  // Initialize the HighScore object with the filename
 {
+	highScore.Load();
 	utils::Loading();
 }
 
@@ -88,6 +93,10 @@ void Game::Draw(std::string playerName)
 	// Display player's score and game status
 	utils::SetColor(FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY);
 	cout << playerName << " Score: " << score << endl;
+	
+	// Display the high score during gameplay
+	cout << "Highest Score: " << highScore.GetBestScore() << endl;
+
 	if (paused)
 		cout << "PAUSED - press P to resume" << endl;
 	else
@@ -95,9 +104,17 @@ void Game::Draw(std::string playerName)
 	utils::SetColor(FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
 }
 
-void Game::setGameOver(bool over=false){
-	this->gameOver = over;
-}	
+void Game::setGameOver(bool over){
+	if (over && !gameOver) {
+		highScore.Update(score);
+		std::cout << "\nGame Over!\n";
+		std::cout << "Your Score: " << score << '\n';
+		std::cout << "High Score: "
+				  << highScore.GetBestScore() << '\n';
+	}
+
+	gameOver = over;
+}
 
 bool Game::IsGameOver() const
 {
@@ -132,7 +149,7 @@ void Game::Input() {
 			break;
 		case 'x':
 		case 'X':
-			gameOver = true;
+			setGameOver(true);
 			break;
 		default:
 			break;
@@ -143,7 +160,7 @@ void Game::Input() {
 //Updating the Game State after each move
 void Game::Logic()
 {
-	if (paused)
+	if (paused || gameOver)
 	{
 		return;
 	}
@@ -204,8 +221,10 @@ void Game::Logic()
 
 	// Checks for collision with the tail (o)
 	for (int i = 0; i < snakeTailLen; i++) {
-		if (tailX[i] == xPosition && tailY[i] == yPosition)
-			gameOver = true;
+		if (tailX[i] == xPosition && tailY[i] == yPosition) {
+			setGameOver(true);
+			return;
+		}
 	}
 	// Checks for snake's collision with the food (#)
 	if (xPosition == fruitX && yPosition == fruitY){
